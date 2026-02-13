@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>💕 The Official Soulmate Application</title>
+    <link rel="stylesheet" href="style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=Playfair+Display:ital,wght@0,700;1,700&display=swap"
+        rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+    <!-- Floating hearts background -->
+    <div class="floating-hearts" id="floatingHearts"></div>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 1: LOGIN / AUTHENTICATION          -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="login-section" class="page active-page">
+        <div class="login-card glass-card">
+            <div class="scanner-ring">
+                <div class="scanner-inner">
+                    <img src="B.jpeg" alt="Baal" class="scanner-photo">
+                </div>
+                <div class="scan-sweep"></div>
+            </div>
+            <h2 class="glow-text">Identity Verification</h2>
+            <p class="subtitle" id="scan-status">Awaiting subject...</p>
+            <button id="scan-btn" class="btn btn-glow">
+                <span>🫶 Scan Fingerprint</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 2: DATA DASHBOARD                  -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="dashboard-section" class="page hidden-page">
+        <header class="dash-header">
+            <div>
+                <h1 class="page-title">Relationship KPI Review</h1>
+                <p class="subtitle">Fiscal Year 2025–2026</p>
+            </div>
+            <div class="user-badge glass-pill">
+                <div class="avatar-ring">👩‍⚕️</div>
+                <div>
+                    <strong>Dr. Cutie</strong><br>
+                    <small>Chief Vada Pav Officer</small>
+                </div>
+            </div>
+        </header>
+
+        <div class="dash-grid">
+            <!-- Chart 1: Bar -->
+            <div class="dash-card glass-card">
+                <h3 class="card-label">😤 Patience During Man Utd Games</h3>
+                <div class="bars-wrapper">
+                    <div class="single-bar">
+                        <div class="bar-value">95%</div>
+                        <div class="bar-track">
+                            <div class="bar-fill fill-green" style="--h:95%;"></div>
+                        </div>
+                        <div class="bar-name">Winning</div>
+                    </div>
+                    <div class="single-bar">
+                        <div class="bar-value">50%</div>
+                        <div class="bar-track">
+                            <div class="bar-fill fill-yellow" style="--h:50%;"></div>
+                        </div>
+                        <div class="bar-name">Drawing</div>
+                    </div>
+                    <div class="single-bar">
+                        <div class="bar-value">10%</div>
+                        <div class="bar-track">
+                            <div class="bar-fill fill-red" style="--h:10%;"></div>
+                        </div>
+                        <div class="bar-name">Losing</div>
+                    </div>
+                    <div class="single-bar">
+                        <div class="bar-value">75%</div>
+                        <div class="bar-track">
+                            <div class="bar-fill fill-blue" style="--h:75%;"></div>
+                        </div>
+                        <div class="bar-name">Transfer</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Chart 2: Line -->
+            <div class="dash-card glass-card">
+                <h3 class="card-label">🛍️ Shopping Bags vs. Wardrobe Space</h3>
+                <svg viewBox="0 0 200 100" class="line-svg">
+                    <defs>
+                        <linearGradient id="gShop" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#FF6B81" />
+                            <stop offset="100%" stop-color="#FF4757" />
+                        </linearGradient>
+                        <linearGradient id="gWard" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#70a1ff" />
+                            <stop offset="100%" stop-color="#1e90ff" />
+                        </linearGradient>
+                    </defs>
+                    <polyline class="anim-line" points="10,90 50,75 100,50 150,20 190,5" stroke="url(#gShop)"
+                        fill="none" stroke-width="3" stroke-linecap="round" />
+                    <polyline class="anim-line delay2" points="10,10 50,30 100,55 150,80 190,95" stroke="url(#gWard)"
+                        fill="none" stroke-width="3" stroke-linecap="round" stroke-dasharray="5,3" />
+                </svg>
+                <div class="legend-row">
+                    <span class="leg"><span class="dot" style="background:#FF4757"></span>Shopping 📈</span>
+                    <span class="leg"><span class="dot" style="background:#1e90ff"></span>Wardrobe 📉</span>
+                </div>
+            </div>
+
+            <!-- Chart 3: Donut -->
+            <div class="dash-card glass-card">
+                <h3 class="card-label">🍽️ Dietary Composition</h3>
+                <div class="donut-row">
+                    <div class="donut-wrap">
+                        <svg viewBox="0 0 36 36" class="donut-svg">
+                            <circle class="donut-bg" cx="18" cy="18" r="15.9155" />
+                            <circle class="donut-seg" cx="18" cy="18" r="15.9155" stroke="#FFC312"
+                                stroke-dasharray="40 60" stroke-dashoffset="25" />
+                            <circle class="donut-seg" cx="18" cy="18" r="15.9155" stroke="#833471"
+                                stroke-dasharray="30 70" stroke-dashoffset="-15" />
+                            <circle class="donut-seg" cx="18" cy="18" r="15.9155" stroke="#12CBC4"
+                                stroke-dasharray="10 90" stroke-dashoffset="-45" />
+                            <circle class="donut-seg" cx="18" cy="18" r="15.9155" stroke="#FF4757"
+                                stroke-dasharray="20 80" stroke-dashoffset="-55" />
+                        </svg>
+                        <span class="donut-emoji">😋</span>
+                    </div>
+                    <div class="donut-labels">
+                        <span><span class="dot" style="background:#FFC312"></span>Vada Pav 40%</span>
+                        <span><span class="dot" style="background:#833471"></span>Filter Coffee 30%</span>
+                        <span><span class="dot" style="background:#12CBC4"></span>Other 10%</span>
+                        <span><span class="dot" style="background:#FF4757"></span>Love 20%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Diagnosis -->
+            <div class="dash-card glass-card card-diag">
+                <h3 class="card-label">📋 Official Diagnosis</h3>
+                <div class="stamp-box">
+                    <span class="stamp">CERTIFIED<br>WIFEY MATERIAL</span>
+                </div>
+                <p class="muted-sm">— Data Dept. & Psychology Dept. (Joint Report)</p>
+            </div>
+        </div>
+
+        <button id="to-contract-btn" class="btn btn-outline">Review Terms & Conditions →</button>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 3: THE CONTRACT                    -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="contract-section" class="page hidden-page">
+        <div class="contract-box glass-card">
+            <div class="contract-head">
+                <span class="seal">📜</span>
+                <h2 class="page-title">Terms & Conditions of Endearment</h2>
+                <p class="subtitle">Legally binding (in love court)</p>
+            </div>
+
+            <div class="clauses-scroll">
+                <article class="clause">
+                    <div class="clause-num">§1</div>
+                    <div>
+                        <h3>The Siddharth Malhotra Exception</h3>
+                        <p>The "Subject" is hereby allowed one (1) celebrity crush on Mr. Siddharth Malhotra. However,
+                            the "Boyfriend" reserves the right to roll his eyes <em>exactly once</em> per mention.
+                            Excessive swooning during Shershaah will be met with dramatic sighing.</p>
+                    </div>
+                </article>
+                <article class="clause">
+                    <div class="clause-num">§2</div>
+                    <div>
+                        <h3>The Shopping Protocol</h3>
+                        <p>Boyfriend agrees to function as a certified "Pack Mule" (min. 4 bags per trip, no
+                            complaints). In return, Subject agrees to compensate with food immediately after. Vada Pav
+                            is acceptable currency.</p>
+                    </div>
+                </article>
+                <article class="clause">
+                    <div class="clause-num">§3</div>
+                    <div>
+                        <h3>The Football Decree</h3>
+                        <p>During Manchester United matches, the television is sovereign territory. If Man Utd loses,
+                            the Subject (being a qualified Psychologist) must provide <strong>free</strong> counseling
+                            to the grieving Boyfriend. No billable hours.</p>
+                    </div>
+                </article>
+                <article class="clause">
+                    <div class="clause-num">§4</div>
+                    <div>
+                        <h3>Vada Pav Emergency Supply</h3>
+                        <p>Access to Vada Pav and Filter Coffee must be granted within 30 minutes of any mood swing.
+                            Failure to comply results in... puppy eyes from the Boyfriend.</p>
+                    </div>
+                </article>
+                <article class="clause">
+                    <div class="clause-num">§5</div>
+                    <div>
+                        <h3>The Data Clause</h3>
+                        <p>The Boyfriend reserves the right to analyze every argument using bar charts and pivot tables.
+                            The Subject may counter with psychoanalysis. May the best nerd win.</p>
+                    </div>
+                </article>
+            </div>
+
+            <!-- Digital Signature -->
+            <div class="signature-area">
+                <p class="sig-label">✍️ Sign below to accept all terms, Baal:</p>
+                <canvas id="sigCanvas" class="sig-canvas" width="400" height="120"></canvas>
+                <div class="sig-actions">
+                    <button id="sig-clear" class="btn sig-clear-btn">Clear</button>
+                </div>
+            </div>
+            <button id="to-proposal-btn" class="btn btn-glow">✍️ Sign & Proceed</button>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 4: REASONS I LOVE YOU              -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="reasons-section" class="page hidden-page">
+        <div class="reasons-wrapper">
+            <!-- Envelope Animation -->
+            <div class="envelope-container" id="envelopeContainer">
+                <div class="envelope" id="envelope">
+                    <div class="env-flap"></div>
+                    <div class="env-body">
+                        <div class="env-letter">💌</div>
+                    </div>
+                </div>
+                <p class="env-text">A letter for you, Baal...</p>
+            </div>
+
+            <!-- Actual content (hidden until envelope opens) -->
+            <div class="reasons-content" id="reasonsContent" style="display:none;">
+                <h2 class="reasons-title">💌 Reasons I Love You, <em>Baal</em></h2>
+
+                <!-- Germany ↔ India Map -->
+                <div class="map-strip">
+                    <div class="map-point">
+                        <span class="map-flag">🇩🇪</span>
+                        <span class="map-city">Germany</span>
+                    </div>
+                    <div class="map-line-container">
+                        <div class="map-line"></div>
+                        <span class="map-heart">💕</span>
+                    </div>
+                    <div class="map-point">
+                        <span class="map-flag">🇮🇳</span>
+                        <span class="map-city">India</span>
+                    </div>
+                    <p class="map-caption">5,500 km apart. 0 km in my heart.</p>
+                </div>
+
+                <div class="reasons-list" id="reasonsList"></div>
+                <p class="reasons-final" id="reasonsFinal"></p>
+                <button id="to-proposal-from-reasons" class="btn btn-glow reasons-continue"
+                    style="display:none;">Continue to the Big Question 💕</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 5: THE PROPOSAL                    -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="proposal-section" class="page hidden-page">
+        <p class="proposal-intro">Based on the data analysis & psychological profiling...</p>
+        <h1 class="proposal-q">Will you be my<br><span class="val-word">Valentine?</span></h1>
+        <div class="hearts-pulse">💕 💕 💕</div>
+        <button id="yes-btn" class="btn btn-yes">YES, ABSOLUTELY! 💖</button>
+        <p class="tooltip-msg" id="noTooltip"></p>
+    </section>
+
+    <!-- No button: fixed viewport element -->
+    <button id="no-btn" class="btn btn-no" style="display:none;">No 😢</button>
+
+    <!-- ═══════════════════════════════════════════ -->
+    <!-- SECTION 6: CELEBRATION                     -->
+    <!-- ═══════════════════════════════════════════ -->
+    <section id="celebration-section" class="page hidden-page">
+        <div class="celeb-emoji">🎉💖🎉</div>
+        <h1 class="celeb-title">Application<br><span>ACCEPTED!</span></h1>
+        <p class="celeb-sub">The contract is sealed forever. Get ready for a date night worthy of a Bollywood
+            blockbuster!</p>
+
+        <!-- Photo Gallery -->
+        <div class="celeb-gallery">
+            <div class="celeb-photo-frame f1">
+                <img src="A.jpeg" alt="Us" class="celeb-photo">
+                <span class="photo-caption">My favourite humans 💕</span>
+            </div>
+            <div class="celeb-photo-frame f2">
+                <img src="WhatsApp Image 2026-02-13 at 10.43.57.jpeg" alt="Us at the sea" class="celeb-photo">
+                <span class="photo-caption">Our happy place 🌊</span>
+            </div>
+        </div>
+
+        <!-- Relationship Counter -->
+        <div class="love-counter glass-pill">
+            <span class="counter-heart">💜</span>
+            <span id="dayCount" class="counter-days"></span>
+            <span class="counter-label">days of loving you</span>
+        </div>
+
+        <!-- Signature Display -->
+        <div class="sig-display" id="sigDisplay" style="display:none;">
+            <p class="sig-display-label">Signed & Sealed by:</p>
+            <img id="sigImage" class="sig-image" alt="Her signature">
+        </div>
+
+        <p class="celeb-footer">— With love, your Data Analyst who finally found the best dataset: <strong>You</strong>.
+            💕</p>
+        <button onclick="location.reload()" class="btn btn-outline" style="margin-top:1rem;">🔄 Replay</button>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+
+</html>
