@@ -1278,67 +1278,614 @@ canvas {
 }
 
 /* ═══════════════════════════════════════════ */
-/*  RESPONSIVE                                */
+/*  RESPONSIVE — TABLET (≤768px)              */
 /* ═══════════════════════════════════════════ */
-@media(max-width:768px) {
+@media (max-width: 768px) {
+
+    /* Pages: less padding, start from top so nothing clips */
     .page {
-        padding: 1.5rem
+        padding: 1.25rem 1rem;
+        justify-content: flex-start;
+        padding-top: 2rem;
     }
 
+    /* Login & Proposal stay centered — they're single-card layouts */
+    #login-section,
+    #proposal-section {
+        justify-content: center;
+        padding-top: 1.25rem;
+    }
+
+    /* ─── Login ─── */
+    .login-card {
+        padding: 2rem 1.5rem;
+        max-width: 90vw;
+    }
+
+    .scanner-ring {
+        width: 100px;
+        height: 100px;
+    }
+
+    .scanner-inner {
+        width: 75px;
+        height: 75px;
+    }
+
+    .glow-text {
+        font-size: 1.4rem;
+    }
+
+    #scan-status {
+        font-size: .85rem;
+        margin-bottom: 1rem;
+    }
+
+    .btn-glow {
+        padding: .8rem 1.8rem;
+        font-size: .95rem;
+    }
+
+    /* ─── Dashboard ─── */
     .dash-header {
         flex-direction: column;
         align-items: flex-start;
-        gap: 1rem
+        gap: .75rem;
+        margin-bottom: 1rem;
+        padding-bottom: .75rem;
+    }
+
+    .page-title {
+        font-size: 1.3rem;
     }
 
     .dash-grid {
-        grid-template-columns: 1fr
+        grid-template-columns: 1fr;
+        gap: .75rem;
     }
 
     .card-diag {
-        grid-column: span 1
+        grid-column: span 1;
     }
 
-    .proposal-q {
-        font-size: 2rem
+    .dash-card {
+        padding: 1rem;
     }
 
-    .val-word {
-        font-size: 3rem
+    .card-label {
+        font-size: .7rem;
+        margin-bottom: .5rem;
     }
 
-    .celeb-photo-frame {
-        width: 130px
+    .bars-wrapper {
+        height: 90px;
+        gap: 10px;
     }
 
-    .celeb-photo {
-        height: 100px
-    }
-}
-
-@media(max-width:480px) {
-    .page {
-        padding: 1rem
+    .bar-value {
+        font-size: .6rem;
     }
 
-    .proposal-q {
-        font-size: 1.6rem
+    .bar-name {
+        font-size: .55rem;
     }
 
-    .val-word {
-        font-size: 2.5rem
+    .line-svg {
+        height: 80px;
     }
 
     .stamp {
-        font-size: 1.2rem
+        font-size: 1.2rem;
+        padding: .4rem 1rem;
+    }
+
+    .btn-outline {
+        padding: .7rem 1.5rem;
+        font-size: .9rem;
+        margin-top: 1rem;
+    }
+
+    /* ─── Contract ─── */
+    .contract-box {
+        max-height: 88vh;
+        padding: 1.25rem;
+        max-width: 95vw;
+    }
+
+    .contract-head {
+        margin-bottom: 1rem;
+    }
+
+    .seal {
+        font-size: 2.2rem;
+        margin-bottom: .5rem;
+    }
+
+    .clauses-scroll {
+        max-height: 180px;
+    }
+
+    .clause {
+        padding: .85rem;
+        gap: .6rem;
+    }
+
+    .clause-num {
+        font-size: 1.1rem;
+        min-width: 28px;
+    }
+
+    .clause h3 {
+        font-size: .8rem;
+    }
+
+    .clause p {
+        font-size: .75rem;
+    }
+
+    .sig-canvas {
+        height: 80px;
+    }
+
+    .sig-label {
+        font-size: .8rem;
+    }
+
+    /* ─── Envelope ─── */
+    .envelope {
+        width: 130px;
+        height: 90px;
+    }
+
+    .env-letter {
+        font-size: 2rem;
+    }
+
+    .env-text {
+        font-size: .9rem;
+    }
+
+    /* ─── Reasons ─── */
+    .reasons-wrapper {
+        max-height: 90vh;
+        padding: .75rem;
+    }
+
+    .reasons-title {
+        font-size: 1.5rem;
+        margin-bottom: 1rem;
+    }
+
+    .map-strip {
+        padding: .75rem;
+        gap: .4rem;
+    }
+
+    .map-flag {
+        font-size: 1.5rem;
+    }
+
+    .map-city {
+        font-size: .6rem;
+    }
+
+    .map-caption {
+        font-size: .65rem;
+    }
+
+    .reason-line {
+        padding: .65rem .8rem;
+    }
+
+    .reason-emoji {
+        font-size: 1rem;
+    }
+
+    .reason-text {
+        font-size: .8rem;
+        line-height: 1.5;
+    }
+
+    .reasons-final {
+        font-size: .95rem;
+    }
+
+    .reasons-continue {
+        padding: .75rem 1.5rem;
+        font-size: .9rem;
+        margin-bottom: 2rem;
+    }
+
+    /* ─── Proposal ─── */
+    .proposal-intro {
+        font-size: .9rem;
+    }
+
+    .proposal-q {
+        font-size: 1.8rem;
+    }
+
+    .val-word {
+        font-size: 2.8rem;
+    }
+
+    .hearts-pulse {
+        font-size: 1.2rem;
+        letter-spacing: 5px;
+        margin: .75rem 0 1.5rem;
+    }
+
+    .btn-yes {
+        padding: .85rem 2rem;
+        font-size: 1.1rem;
+    }
+
+    .tooltip-msg {
+        font-size: .8rem;
+    }
+
+    /* No button: smaller and avoid overlap */
+    .btn-no {
+        padding: .65rem 1.5rem;
+        font-size: .85rem;
+    }
+
+    /* ─── Celebration ─── */
+    .celeb-emoji {
+        font-size: 2.2rem;
+        margin-bottom: .5rem;
+    }
+
+    .celeb-title {
+        font-size: 1.6rem;
+        margin-bottom: .5rem;
+    }
+
+    .celeb-title span {
+        font-size: 2.5rem;
+    }
+
+    .celeb-sub {
+        font-size: .85rem;
+        margin-bottom: .75rem;
+    }
+
+    .celeb-gallery {
+        gap: .75rem;
+    }
+
+    .celeb-photo-frame {
+        width: 130px;
+    }
+
+    .celeb-photo {
+        height: 100px;
+    }
+
+    .photo-caption {
+        font-size: .6rem;
+    }
+
+    .love-counter {
+        padding: .5rem 1rem;
+        font-size: .85rem;
+    }
+
+    .counter-days {
+        font-size: 1.15rem;
+    }
+
+    .counter-label {
+        font-size: .75rem;
+    }
+
+    .sig-image {
+        max-width: 150px;
+    }
+
+    .celeb-footer {
+        font-size: .75rem;
+    }
+}
+
+/* ═══════════════════════════════════════════ */
+/*  RESPONSIVE — SMALL PHONE (≤480px)        */
+/* ═══════════════════════════════════════════ */
+@media (max-width: 480px) {
+
+    .page {
+        padding: 1rem .75rem;
+        padding-top: 1.5rem;
+    }
+
+    /* ─── Login ─── */
+    .login-card {
+        padding: 1.5rem 1rem;
+    }
+
+    .scanner-ring {
+        width: 85px;
+        height: 85px;
+        margin-bottom: 1.5rem;
+    }
+
+    .scanner-inner {
+        width: 65px;
+        height: 65px;
+    }
+
+    .glow-text {
+        font-size: 1.2rem;
+    }
+
+    #scan-status {
+        font-size: .78rem;
+    }
+
+    .btn-glow {
+        padding: .7rem 1.5rem;
+        font-size: .85rem;
+    }
+
+    /* ─── Dashboard ─── */
+    .page-title {
+        font-size: 1.1rem;
+    }
+
+    .subtitle {
+        font-size: .8rem;
+    }
+
+    .user-badge strong {
+        font-size: .8rem;
+    }
+
+    .user-badge small {
+        font-size: .6rem;
+    }
+
+    .avatar-ring {
+        width: 36px;
+        height: 36px;
+        font-size: 1.1rem;
+    }
+
+    .dash-card {
+        padding: .85rem;
+    }
+
+    .bars-wrapper {
+        height: 75px;
+        gap: 8px;
     }
 
     .donut-row {
         flex-direction: column;
-        align-items: center
+        align-items: center;
+        gap: .75rem;
     }
 
+    .donut-wrap {
+        width: 75px;
+        height: 75px;
+    }
+
+    .donut-svg {
+        width: 75px;
+        height: 75px;
+    }
+
+    .donut-emoji {
+        font-size: 1.2rem;
+    }
+
+    .donut-labels span {
+        font-size: .6rem;
+    }
+
+    .stamp {
+        font-size: 1rem;
+        padding: .35rem .75rem;
+    }
+
+    .btn-outline {
+        padding: .6rem 1.2rem;
+        font-size: .82rem;
+    }
+
+    /* ─── Contract ─── */
+    .contract-box {
+        padding: 1rem;
+    }
+
+    .seal {
+        font-size: 1.8rem;
+    }
+
+    .clauses-scroll {
+        max-height: 150px;
+    }
+
+    .clause {
+        padding: .7rem;
+        gap: .5rem;
+    }
+
+    .clause-num {
+        font-size: 1rem;
+        min-width: 24px;
+    }
+
+    .clause h3 {
+        font-size: .75rem;
+    }
+
+    .clause p {
+        font-size: .7rem;
+    }
+
+    .sig-canvas {
+        height: 70px;
+    }
+
+    .sig-label {
+        font-size: .75rem;
+    }
+
+    .sig-clear-btn {
+        font-size: .65rem;
+    }
+
+    /* ─── Envelope ─── */
+    .envelope {
+        width: 110px;
+        height: 75px;
+    }
+
+    .env-letter {
+        font-size: 1.6rem;
+    }
+
+    .env-flap {
+        height: 40px;
+    }
+
+    .env-text {
+        font-size: .8rem;
+    }
+
+    /* ─── Reasons ─── */
     .reasons-title {
-        font-size: 1.5rem
+        font-size: 1.3rem;
+        margin-bottom: .75rem;
+    }
+
+    .map-strip {
+        padding: .6rem;
+    }
+
+    .map-flag {
+        font-size: 1.3rem;
+    }
+
+    .map-line-container {
+        min-width: 50px;
+    }
+
+    .reason-line {
+        padding: .55rem .7rem;
+        gap: .5rem;
+    }
+
+    .reason-emoji {
+        font-size: .9rem;
+    }
+
+    .reason-text {
+        font-size: .75rem;
+        line-height: 1.45;
+    }
+
+    .reasons-final {
+        font-size: .85rem;
+    }
+
+    .reasons-continue {
+        padding: .65rem 1.2rem;
+        font-size: .82rem;
+    }
+
+    /* ─── Proposal ─── */
+    .proposal-intro {
+        font-size: .8rem;
+        margin-bottom: .75rem;
+    }
+
+    .proposal-q {
+        font-size: 1.5rem;
+    }
+
+    .val-word {
+        font-size: 2.2rem;
+    }
+
+    .hearts-pulse {
+        font-size: 1rem;
+        letter-spacing: 4px;
+        margin: .5rem 0 1rem;
+    }
+
+    .btn-yes {
+        padding: .7rem 1.6rem;
+        font-size: .95rem;
+    }
+
+    .tooltip-msg {
+        font-size: .75rem;
+    }
+
+    .btn-no {
+        padding: .5rem 1.2rem;
+        font-size: .75rem;
+    }
+
+    /* ─── Celebration ─── */
+    .celeb-emoji {
+        font-size: 1.8rem;
+    }
+
+    .celeb-title {
+        font-size: 1.3rem;
+    }
+
+    .celeb-title span {
+        font-size: 2rem;
+    }
+
+    .celeb-sub {
+        font-size: .78rem;
+        max-width: 95vw;
+    }
+
+    .celeb-gallery {
+        gap: .5rem;
+    }
+
+    .celeb-photo-frame {
+        width: 110px;
+    }
+
+    .celeb-photo {
+        height: 85px;
+    }
+
+    .photo-caption {
+        font-size: .55rem;
+        padding: .3rem .4rem;
+    }
+
+    .love-counter {
+        padding: .4rem .8rem;
+        gap: .35rem;
+    }
+
+    .counter-heart {
+        font-size: 1rem;
+    }
+
+    .counter-days {
+        font-size: 1rem;
+    }
+
+    .counter-label {
+        font-size: .7rem;
+    }
+
+    .sig-image {
+        max-width: 120px;
+    }
+
+    .celeb-footer {
+        font-size: .7rem;
     }
 }

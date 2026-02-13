@@ -329,8 +329,19 @@ document.addEventListener('DOMContentLoaded', () => {
         const pad = 10;
         const maxX = window.innerWidth - bw - pad;
         const maxY = window.innerHeight - bh - pad;
-        const nx = Math.min(maxX, Math.max(pad, Math.floor(Math.random() * maxX)));
-        const ny = Math.min(maxY, Math.max(pad, Math.floor(Math.random() * maxY)));
+        let nx = Math.min(maxX, Math.max(pad, Math.floor(Math.random() * maxX)));
+        let ny = Math.min(maxY, Math.max(pad, Math.floor(Math.random() * maxY)));
+
+        // On mobile, avoid the center area where YES button is
+        if (window.innerWidth <= 768) {
+            const centerY = window.innerHeight * 0.5;
+            const safeGap = 80; // pixels to avoid around center
+            // If random Y falls near the center, push it to top or bottom
+            if (ny > centerY - safeGap && ny < centerY + safeGap) {
+                ny = Math.random() > 0.5 ? pad : maxY;
+            }
+        }
+
         noBtn.style.left = nx + 'px';
         noBtn.style.top = ny + 'px';
         noTooltip.textContent = funnyMsgs[mi % funnyMsgs.length];
